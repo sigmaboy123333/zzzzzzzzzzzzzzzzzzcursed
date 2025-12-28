@@ -1,0 +1,204 @@
+-- Full Fake Virus Prank - NO SOUNDS (Works Perfectly in 2025)
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Clean old
+for _, gui in ipairs(playerGui:GetChildren()) do
+    if gui.Name == "FullVirusPrank" then
+        gui:Destroy()
+    end
+end
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "FullVirusPrank"
+screenGui.ResetOnSpawn = false
+screenGui.IgnoreGuiInset = true
+screenGui.Parent = playerGui
+
+-- Intense screen shake
+local function startShake(duration)
+    local endTime = tick() + duration
+    local conn
+    conn = RunService.Heartbeat:Connect(function()
+        if tick() >= endTime then
+            conn:Disconnect()
+            screenGui.Position = UDim2.new(0,0,0,0)
+            return
+        end
+        local intensity = 30  -- Super shaky
+        screenGui.Position = UDim2.new(math.random(-intensity, intensity)/100, 0, math.random(-intensity, intensity)/100, 0)
+    end)
+end
+
+-- Stage 1: Fake Browser + Virus Popup
+local function stageBrowser()
+    screenGui:ClearAllChildren()
+
+    local browserFrame = Instance.new("Frame")
+    browserFrame.Size = UDim2.new(1,0,1,0)
+    browserFrame.BackgroundColor3 = Color3.fromRGB(240,240,250)
+    browserFrame.Parent = screenGui
+
+    local urlBar = Instance.new("TextLabel")
+    urlBar.Size = UDim2.new(0.8,0,0,60)
+    urlBar.Position = UDim2.new(0.1,0,0,30)
+    urlBar.BackgroundColor3 = Color3.new(1,1,1)
+    urlBar.BorderSizePixel = 2
+    urlBar.BorderColor3 = Color3.new(0,0,0)
+    urlBar.Text = "https://free-robux-2025.com/virus-download.exe"
+    urlBar.TextColor3 = Color3.fromRGB(0,150,0)
+    urlBar.Font = Enum.Font.Code
+    urlBar.TextSize = 32
+    urlBar.TextScaled = true
+    urlBar.Parent = browserFrame
+
+    task.wait(2)
+
+    local popup = Instance.new("Frame")
+    popup.Size = UDim2.new(0.55,0,0.45,0)
+    popup.Position = UDim2.new(0.225,0,0.275,0)
+    popup.BackgroundColor3 = Color3.fromRGB(220,0,0)
+    popup.BorderSizePixel = 4
+    popup.BorderColor3 = Color3.new(1,1,1)
+    popup.Parent = browserFrame
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1,0,0.3,0)
+    title.BackgroundTransparency = 1
+    title.Text = "⚠️ VIRUS ALERT ⚠️"
+    title.TextColor3 = Color3.new(1,1,1)
+    title.Font = Enum.Font.GothamBlack
+    title.TextSize = 40
+    title.TextScaled = true
+    title.Parent = popup
+
+    local msg = Instance.new("TextLabel")
+    msg.Size = UDim2.new(1,0,0.4,0)
+    msg.Position = UDim2.new(0,0,0.3,0)
+    msg.BackgroundTransparency = 1
+    msg.Text = "Your PC is infected with 999+ viruses!\nClick OK to fix immediately..."
+    msg.TextColor3 = Color3.new(1,1,1)
+    msg.Font = Enum.Font.Gotham
+    msg.TextSize = 28
+    msg.TextScaled = true
+    msg.Parent = popup
+
+    local okBtn = Instance.new("TextButton")
+    okBtn.Size = UDim2.new(0.5,0,0.25,0)
+    okBtn.Position = UDim2.new(0.25,0,0.7,0)
+    okBtn.BackgroundColor3 = Color3.fromRGB(0,180,0)
+    okBtn.BorderSizePixel = 3
+    okBtn.Text = "OK"
+    okBtn.TextColor3 = Color3.new(1,1,1)
+    okBtn.Font = Enum.Font.GothamBold
+    okBtn.TextSize = 40
+    okBtn.TextScaled = true
+    okBtn.Parent = popup
+
+    okBtn.MouseButton1Click:Connect(function()
+        popup:TweenSize(UDim2.new(0,0,0,0), "Out", "Quad", 0.5, true)
+        task.wait(0.6)
+        stageLogin()
+    end)
+end
+
+-- Stage 2: Fake Windows Login
+local function stageLogin()
+    screenGui:ClearAllChildren()
+
+    local loginFrame = Instance.new("Frame")
+    loginFrame.Size = UDim2.new(0.5,0,0.65,0)
+    loginFrame.Position = UDim2.new(0.25,0,0.175,0)
+    loginFrame.BackgroundColor3 = Color3.fromRGB(0,120,215)
+    loginFrame.BorderSizePixel = 0
+    loginFrame.Parent = screenGui
+
+    local windowsLogo = Instance.new("TextLabel")
+    windowsLogo.Size = UDim2.new(1,0,0.4,0)
+    windowsLogo.BackgroundTransparency = 1
+    windowsLogo.Text = "Windows"
+    windowsLogo.TextColor3 = Color3.new(1,1,1)
+    windowsLogo.Font = Enum.Font.GothamBlack
+    windowsLogo.TextSize = 80
+    windowsLogo.TextScaled = true
+    windowsLogo.Parent = loginFrame
+
+    local signInText = Instance.new("TextLabel")
+    signInText.Size = UDim2.new(1,0,0.2,0)
+    signInText.Position = UDim2.new(0,0,0.5,0)
+    signInText.BackgroundTransparency = 1
+    signInText.Text = "Sign in required due to critical error"
+    signInText.TextColor3 = Color3.new(1,1,1)
+    signInText.Font = Enum.Font.Gotham
+    signInText.TextSize = 30
+    signInText.TextScaled = true
+    signInText.Parent = loginFrame
+
+    local arrowBtn = Instance.new("TextButton")
+    arrowBtn.Size = UDim2.new(0.2,0,0.2,0)
+    arrowBtn.Position = UDim2.new(0.8,0,0.8,0)
+    arrowBtn.BackgroundColor3 = Color3.new(1,1,1)
+    arrowBtn.BorderSizePixel = 0
+    arrowBtn.Text = "➜"
+    arrowBtn.TextColor3 = Color3.fromRGB(0,120,215)
+    arrowBtn.Font = Enum.Font.GothamBold
+    arrowBtn.TextSize = 70
+    arrowBtn.Parent = loginFrame
+
+    arrowBtn.MouseButton1Click:Connect(function()
+        startShake(4)  -- Extra long/intense shake
+        task.wait(3)
+        stageBSOD()
+    end)
+end
+
+-- Stage 3: BSOD
+local function stageBSOD()
+    screenGui:ClearAllChildren()
+
+    local bsod = Instance.new("Frame")
+    bsod.Size = UDim2.new(1,0,1,0)
+    bsod.BackgroundColor3 = Color3.fromRGB(0,115,207)
+    bsod.Parent = screenGui
+
+    local text = Instance.new("TextLabel")
+    text.Size = UDim2.new(0.9,0,0.9,0)
+    text.Position = UDim2.new(0.05,0,0.05,0)
+    text.BackgroundTransparency = 1
+    text.TextColor3 = Color3.new(1,1,1)
+    text.Font = Enum.Font.Code
+    text.TextSize = 32
+    text.TextXAlignment = Enum.TextXAlignment.Left
+    text.TextYAlignment = Enum.TextYAlignment.Top
+    text.Text = [[
+
+Your PC ran into a problem and needs to restart. We're
+just collecting some error info, and then we'll restart for you.
+
+VIRUS INFECTION DETECTED - SYSTEM CORRUPTED
+All files encrypted. Contact hacker for ransom.
+
+*** STOP: 0x000000F4 (CRITICAL_PROCESS_DIED)
+*** 0xC000021A (FATAL_SYSTEM_ERROR)
+
+(100% complete)
+
+Do not turn off your computer.
+]]
+    text.Parent = bsod
+
+    -- Press ESC to exit (for testing)
+    UserInputService.InputBegan:Connect(function(input)
+        if input.KeyCode == Enum.KeyCode.Escape then
+            screenGui:Destroy()
+        end
+    end)
+end
+
+-- Start
+task.wait(2)
+stageBrowser()
